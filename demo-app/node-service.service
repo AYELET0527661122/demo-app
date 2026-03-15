@@ -1,0 +1,15 @@
+[Unit]
+Description=My Node.js App
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/node /home/ubuntu/demo-app/backend/index.js
+WorkingDirectory=/home/ubuntu/demo-app/backend
+Restart=always
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=node-service
+
+[Install]
+WantedBy=multi-user.target
